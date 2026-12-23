@@ -10,6 +10,33 @@ minor = new feature/family, major reserved for a future breaking redesign).
 > notes in `CITATION.cff`). Every entry below corresponds to a real tagged
 > release on the current history; nothing has been renumbered or backdated.
 
+## [1.5.4] - 2026-12-23
+
+- **Corrected the effective-N formula in the safeguard hint for unbalanced
+  original studies.** The hint added in v1.5.3 told users to enter
+  `2*n1*n2/(n1+n2)`, which is the harmonic mean *per arm*, in a field that
+  expects a *total* N. The correct value is twice that,
+  `4*n1*n2/(n1+n2)`. For original arms of 20 and 80 the hint gave 32 rather
+  than 64. Following it made the safeguard bound too conservative and the
+  recommended sample size too large. Only this help text was wrong: no
+  calculation changed, and studies entered with their actual total N are
+  unaffected.
+- `DESCRIPTION` now carries the release version. It still read 1.5.2 in
+  v1.5.3; a new test checks it against `APP_VERSION`.
+- Added the scenario-based proof-of-principle comparison with `pwr` and
+  `WebPower`, and the comparison with the `safeguardpower` package, with their
+  machine-readable results (`validation/`).
+- Regenerated the Monte Carlo validation record under this version.
+- Added a README section listing publications that cite the Wizard.
+- Corrected a label in the comments of `validation/eq2_audit.R`
+  (`N_naive`, not `N_SESOI`).
+
+## [1.5.3] - 2026-08-16
+
+- Added guidance to the safeguard step for original studies with markedly
+  unequal arms. The formula given in that guidance was wrong and is corrected
+  in v1.5.4. (This entry was added retrospectively in v1.5.4.)
+
 ## [1.5.2] - 2026-08-11
 
 - Added a versioned, machine-readable record of Monte Carlo validation scenarios,

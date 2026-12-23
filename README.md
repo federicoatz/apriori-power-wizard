@@ -124,7 +124,7 @@ shiny::runApp()      # opens the app at http://127.0.0.1:<port>
 
 ```r
 source("global.R")
-testthat::test_dir("tests/testthat")   # 2,812 assertions as of v1.5.2
+testthat::test_dir("tests/testthat")   # 2,813 assertions as of v1.5.4
 ```
 
 `source("global.R")` first is required -- it attaches the packages and
@@ -800,6 +800,28 @@ and by Zenodo).
 A working paper describing the design and validation behind the tool is
 available on SSRN:
 [papers.ssrn.com/sol3/papers.cfm?abstract_id=7247658](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7247658).
+
+## Publications citing the Wizard
+
+**Independent work**
+
+- Liantifa, M., Lestari, A. A., Nissa, V. K., & Efriditha, Q. (2026). Beyond
+  the Broadcast: The Mediating Role of Online Customer Reviews in Live Shopping
+  and Purchase Intention. *Business and Applied Management Journal*, 4(3),
+  478-492. [doi.org/10.61987/bamj.v4i3.2602](https://doi.org/10.61987/bamj.v4i3.2602).
+  Cites the working paper in its a priori power analysis for multiple
+  regression (p. 481).
+
+**By the author of the Wizard**
+
+- Atzori, F. (2026). The Unpriced Cost of Replication: Evidential Fragility and
+  the Allocation of Verification Effort. SSRN.
+  [papers.ssrn.com/sol3/papers.cfm?abstract_id=7456540](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7456540).
+  Cites the working paper for the closed-form safeguard approximation.
+
+If you have used or cited the Wizard in your own work, please
+[open an issue](https://github.com/federicoatz/apriori-power-wizard/issues) so
+it can be listed here.
 
 ## Support
 

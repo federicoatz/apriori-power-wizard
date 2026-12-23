@@ -5,8 +5,8 @@ that every one of the sixteen closed-form analysis families computes the
 correct number, and that the decision helper routes a design description
 to the correct family. Real tolerances and reproducible scripts for both
 are below. This complements, and does not replace, the other sources of
-truth in this repository: `tests/testthat/` (2,792 assertions as of
-v1.5.1: pinned regression tests plus property-based invariants,
+truth in this repository: `tests/testthat/` (2,813 assertions as of
+v1.5.4: pinned regression tests plus property-based invariants,
 run on every push and pull request -- see `.github/workflows/test.yml`),
 `tests/e2e/flow_test.R` (the rendered wizard, driven in a real headless
 browser, checked against the solvers),
@@ -98,8 +98,65 @@ breaks any of them, or silently drops a family's reachability, fails CI
 on every push, not just when someone remembers to run the standalone
 script.
 
-Last verified: 2026-08-11, app version 1.5.2 -- 17/17 scenarios routed
+Last verified: 2026-12-23, app version 1.5.4 -- 17/17 scenarios routed
 to the expected family.
+
+## Scenario-based proof-of-principle comparison
+
+The routing benchmark also supports a small, reproducible comparison of
+software capabilities.  The comparison deliberately uses the minimum three
+complete scenarios needed to cover direct independent-groups agreement,
+whole-cluster rounding, and repeated-measures effect-size parameterization.
+It evaluates deterministic software output, not user performance.
+
+```bash
+Rscript validation/proof_of_principle_benchmark.R
+```
+
+The script requires WebPower 0.9.5 and writes no files.  Its archived output
+is `validation/proof_of_principle_results.csv`.  The repeated-measures row is
+reported both with the same nominal effect size (which is not an equivalent
+input across the two implementations) and after the documented
+parameterization conversion.  This prevents an input-definition difference
+from being misclassified as numerical disagreement.  The archived output was
+produced with v1.5.3, as its `app_version` column records; re-running the
+script under v1.5.4 gave the same results.
+
+## Comparison with the `safeguardpower` package
+
+The `safeguardpower` R package (version 0.2, commit
+`4a08f7276a1e7823f1031e1d9b79a019b612b92f`) is the only independent
+implementation of safeguard power used here.  It supports Cohen's d for two
+independent groups and Pearson's r only, so nothing else can be compared.
+
+```bash
+git clone https://github.com/GiulioCostantini/safeguardpower.git
+git -C safeguardpower checkout 4a08f7276a1e7823f1031e1d9b79a019b612b92f
+R CMD INSTALL safeguardpower
+Rscript validation/safeguardpower_comparison.R
+```
+
+The script writes `validation/safeguardpower_comparison_results.csv`.  Two
+conventions are matched before comparison: the package plans a one-tailed
+test by default (the manuscript's tables are two-tailed, so both Wizard
+requirements are reported), and its d interval is the noncentral-t interval of
+`MBESS::ci.smd`, whereas the Wizard uses the large-sample expression
+documented in the manuscript's Supplementary Appendix A.
+
+Results: for r (four cases, including one negative estimate) the bounds and
+required N are identical.  For d (three cases) the bounds differ by 0.001 to
+0.026 and the required N by at most six participants; the Wizard's bound is the
+larger in each.  `safeguard.d` always takes the lower confidence limit, so a
+negative d is moved away from the null; that row is a diagnostic, not an
+agreement test.
+
+The same script checks the Stroop example in the manuscript.  The declared
+route (original total N = 100 split into two notional arms of 50) gives a
+safeguard d of 2.817 (2.82).  The value 2.89 arises only if 100 is entered in
+each arm.  Both give the same required N.
+
+This comparison does not cover the SESOI or Cohen-convention branches or any
+other family.
 
 ## Two validation methods, by family
 
@@ -193,7 +250,7 @@ from scratch rather than take the historical claim on faith.
 
 ### Last verified run
 
-Captured 2026-08-11, app version 1.5.2, R 4.5.3 (re-run to confirm: the
+Captured 2026-12-23, app version 1.5.4, R 4.5.3 (re-run to confirm: the
 seed is fixed, so these exact numbers are reproducible). Every block
 above the clustered one is byte-identical to the snapshot from app
 version 1.0.2 -- none of the releases between the two touched the
@@ -207,7 +264,7 @@ installing R first.
 
 ```
 A Priori Power Analysis Wizard -- Monte Carlo validation
-App version: 1.5.2 | R version: R version 4.5.3 (2026-03-11)
+App version: 1.5.4 | R version: R version 4.5.3 (2026-03-11)
 
 McNemar's test (Connor, 1987)
   [WATCH] McNemar                      n=100 p10=0.25 p01=0.10                formula=0.7241 sim=0.7384 diff=-0.0143 (2*SE=0.0098, reps=8000)

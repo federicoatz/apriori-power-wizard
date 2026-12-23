@@ -3,7 +3,7 @@
 ## Audits the closed-form safeguard-markup relationship the manuscript
 ## calls Equation 2,
 ##
-##     N_safeguard / N_SESOI  ~=  (1 - z_gamma / t)^-2 ,
+##     N_safeguard / N_naive  ~=  (1 - z_gamma / t)^-2 ,
 ##
 ## against the sample sizes this application's solvers actually return.
 ## It exists because the claim attached to that equation is quantitative

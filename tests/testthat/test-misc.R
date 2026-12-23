@@ -124,6 +124,15 @@ test_that("APP_VERSION (global.R) matches the version: field in CITATION.cff", {
   expect_equal(APP_VERSION, cff_version)
 })
 
+test_that("APP_VERSION (global.R) matches the Version: field in DESCRIPTION", {
+  # v1.5.3 shipped with DESCRIPTION still at 1.5.2 because only CITATION.cff
+  # was checked. The archived snapshot should not disagree with itself.
+  cand <- c("../../DESCRIPTION", "../DESCRIPTION", "DESCRIPTION")
+  path <- cand[vapply(cand, file.exists, logical(1))]
+  skip_if(length(path) == 0, "DESCRIPTION not found from this working directory")
+  expect_equal(APP_VERSION, unname(read.dcf(path[[1]], fields = "Version")[1, 1]))
+})
+
 test_that("recruitment_target is the identity when there is no attrition", {
   for (res in list(power_two_means_n(d = 0.5),
                    power_clustered_n(d = 0.5, icc = 0.05, cluster_size = 8),
